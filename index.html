@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee science explorer</title>
+<meta name="description" content="An unofficial companion to The Science of Coffee podcast by James Harper. Ask questions, browse 30 episodes and follow links to guests and studies.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0b0f);--ink:light-dark(#260d13,#f8e9e6);--soft:light-dark(#6d4a50,#cfaeb0);--line:light-dark(#e8d5d4,#4b262d);--red:light-dark(#a8102c,#7d0c21);--link:light-dark(#a8102c,#ff9aa5);--tint:light-dark(#fbeceb,#2b1218);--leaf:light-dark(#2f6b3a,#4f9a5c);--sun:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Figtree,Arial,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.25}
+p{margin:0}a{color:var(--link)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.hero{background:var(--red);color:#fff}
+.hero .in{display:grid;gap:18px}.hero p{max-width:62ch}.hero a{color:#fff}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+input{font:inherit;color:#260d13;background:#fff;border:0;border-radius:8px;padding:12px 16px;min-height:52px;width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--sun);color:#260d13;font-weight:700;border-radius:8px;padding:0 22px}
+.alt{border:2px solid #ffffff99;color:#fff;border-radius:8px;padding:0 16px}
+button:disabled{opacity:.55;cursor:default}
+.sug{display:flex;flex-wrap:wrap;gap:8px}.sug button{background:#ffffff1f;border-radius:22px;padding:6px 16px;text-align:start;font-size:16px;line-height:1.35}.sug button:hover{background:#ffffff38}
+#log{display:grid;gap:14px}#log:empty,[hidden]{display:none!important}
+.turn{background:var(--bg);color:var(--ink);border-radius:10px;padding:18px 20px}
+.turn h3{margin-bottom:10px}.turn p,.turn ul{margin:0 0 10px;max-width:72ch}.turn ul{padding-inline-start:22px}
+.cite{display:inline-block;min-height:0;background:var(--tint);color:var(--link);border-radius:6px;padding:0 8px;font-size:14px;font-weight:700;margin-inline:2px;line-height:1.7}
+.src{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;display:grid;gap:6px}
+.src blockquote{margin:0;font-size:15.5px;line-height:1.5}
+.status{color:var(--soft);font-size:15px}
+.tools{display:flex;gap:16px;flex-wrap:wrap}.tools button{color:var(--link);font-weight:700;padding:0}
+/* branch */
+.branch{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:30px}
+.branch::before{content:"";position:absolute;inset:92px 0 auto;height:9px;border-radius:9px;background:#7a4a35}
+.node{position:relative;padding:0 6px;text-align:center}
+.node svg{display:block;width:100%;height:104px;overflow:visible;fill:var(--leaf);stroke:var(--bg);stroke-width:2}
+.cl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:-14px auto 10px;max-width:150px;position:relative}
+.ch{width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;font-size:16px;padding:0;background:radial-gradient(circle at 34% 28%,#ffffff70 0 9%,transparent 24%),var(--c);box-shadow:inset -5px -6px 0 #0000002e;transition:transform .15s}
+.ch:hover{transform:scale(1.12)}
+.node b{display:block;font-size:17px;line-height:1.25}.node small{color:var(--soft);font-size:14px;line-height:1.35;display:block}
+/* insights */
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:20px}
+.ins article{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start}
+.fig{font:400 38px/1 "Secular One",Arial;color:var(--link);}
+.ins p{margin:8px 0}.ev{color:var(--soft);font-size:15px}
+.eps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.eps a{background:var(--tint);border-radius:6px;padding:3px 10px;font-size:14.5px;text-decoration:none;font-weight:600}
+.ten{background:var(--tint)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.pair:first-of-type{margin-top:22px}.pair strong{display:block;color:var(--link)}.pair div:last-child strong{color:var(--leaf)}
+.list{margin-top:20px}.find{border:1px solid var(--soft);max-width:440px;margin-top:16px;display:block}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:start;border-top:1px solid var(--line);padding:12px 0}
+.row:hover{background:var(--tint)}.row .ch{display:grid;place-items:center}.row small{color:var(--soft);font-size:15px;display:block;line-height:1.4}.row b{font-size:18px;line-height:1.3}
+.about{background:var(--red);color:#fff}.about a{color:#fff}.about .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.about h3{margin-bottom:8px}
+dialog{border:0;border-radius:12px;padding:0;max-width:680px;width:calc(100% - 24px);max-height:90vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#1b0b0fb0}.dl{padding:24px;display:grid;gap:14px}.dl h2{font-size:29px}.dl ul{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.act .go,.act a{min-height:44px;display:inline-flex;align-items:center}.act button:last-child{margin-inline-start:auto;font-weight:700;padding:0 10px}
+@media(max-width:860px){
+.branch{grid-template-columns:1fr;gap:20px}.branch::before{inset:0 auto 0 26px;width:9px;height:auto}
+.node{display:grid;grid-template-columns:62px minmax(0,1fr);text-align:start;align-items:start;padding:0}.node svg{height:58px;width:62px;grid-row:1/3}.node .cl{justify-content:start;margin:6px 0 0;max-width:none;order:2}.node .lb{order:1}
+.ins,.about .in{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.go,.alt{min-height:50px;padding:0 10px}.ins article{grid-template-columns:minmax(0,1fr);gap:8px}.row{grid-template-columns:44px minmax(0,1fr)}.row time{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero .turn a{color:var(--link)}.kind{font-size:15px;color:var(--soft);margin-bottom:8px!important}.turn h4,.dl h4{margin:0;font-size:16px}
+.src blockquote+blockquote{margin-top:6px}.src .q{display:grid;gap:2px}.src .q+.q{margin-top:8px}
+.links{list-style:none;margin:0!important;padding:0!important;display:grid;gap:8px;max-width:none!important}.links li{line-height:1.45;font-size:16px}.links a{font-weight:700}.links small{color:var(--soft);font-size:14px}
+.more{display:flex;flex-wrap:wrap;gap:8px}.more button,.more a{background:var(--tint);color:var(--link);border-radius:22px;padding:8px 16px;font-size:15.5px;line-height:1.35;text-align:start;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start}.top button{color:var(--link);font-weight:700;padding:0;flex:none}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:20px}.people div{border-top:1px solid var(--line);padding:14px 0;line-height:1.45}.people a{font-weight:700;font-size:18px}.people small{display:block;color:var(--soft);font-size:15px}.people .eps a{font-size:14px;padding:3px 9px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.seg button{border:1px solid var(--soft);border-radius:22px;padding:0 16px}.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:860px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}@media(max-width:600px){.people{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band hero"><div class="in">
+<h1>The Science of Coffee, ready for your questions</h1>
+<p>30 episodes of James Harper's podcast in one place. Answers point to the episode they come from, and to outside sources when the episodes run out.</p>
+<form id="ask"><input id="q" autocomplete="off" aria-label="Your question" placeholder="What do you want to know?"><button class="go" id="go">Find an answer</button></form>
+<div class="sug" id="sug"></div>
+<div id="log" aria-live="polite"></div>
+</div></header>
+
+<main id="main">
+<section class="band"><div class="in">
+<h2>From seed to sip</h2>
+<p>Each cherry is an episode. Pick one for its summary, takeaways and guests.</p>
+<div class="branch" id="branch"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>What the episodes say together</h2>
+<div class="ins" id="ins"></div>
+</div></section>
+
+<section class="band ten"><div class="in">
+<h2>Where the episodes pull apart</h2>
+<div id="ten"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>People and outside sources</h2>
+<p>Guests' own sites and profiles, the studies behind the episodes, and places to look further.</p>
+<div class="seg" id="seg"></div>
+<div class="people" id="people"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>All episodes</h2>
+<input class="find" id="filter" placeholder="Filter by topic, guest or company" aria-label="Filter episodes">
+<div class="list" id="list"></div>
+</div></section>
+</main>
+
+<footer class="band about"><div class="in">
+<div><h3>Where this comes from</h3><p>Quotes are short extracts from the transcripts on the podcast's site, <a href="https://www.filterstories.org/episodes/" target="_blank" rel="noopener">filterstories.org</a>. All rights belong to James Harper and Filter Stories. This is an unofficial companion, so go to the episode page to listen.</p></div>
+<div><h3>How answers work</h3><p>The answers and summaries were written in advance with AI help, from the transcripts, and stored in this page. The question box picks the best match and adds short quotes. It does not compose new text, and it does not send your question anywhere. Transcripts contain errors, so open the source before relying on a number.</p></div>
+<div><h3>Who paid</h3><p>Most episodes were made with a company from the industry, sometimes the subject of the episode. The partner is named on each one. The quality series (episodes 28 to 30) had no sponsor.</p></div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dl" id="dl"></div></dialog>
+
+<script src="episodes.js"></script><script src="data.js"></script><script src="sources.js"></script><script src="answers.js"></script><script src="engine.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST=[['Seed and soil','Genetics, soil, organic','#4b8b3b'],['Farm and trade','Profit, export, price','#b07a00'],['Roasting','Chemistry, colour, heat','#c4511c'],['Grinding and storage','Particles and freshness','#c22a35'],['Water','Hardness and alkalinity','#9c1230'],['Brewing and milk','Extraction, cold, espresso, foam','#74172b'],['Taste and quality','Senses, method, scores','#4a2018']];
+const ep=n=>EPISODES.find(e=>e.n===n), chips=a=>'<div class="eps">'+a.map(n=>`<a href="#ep-${n}">${n}. ${esc(ep(n).t)}</a>`).join('')+'</div>';
+const ext=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+
+const SUG=['What matters most for flavour when roasting?','How do green beans turn into aroma during roasting?','How do I run a reliable tasting test?','What is cell-cultured coffee?'];
+$('sug').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
+
+$('branch').innerHTML=ST.map((s,i)=>`<div class="node"><svg viewBox="0 0 120 104" aria-hidden="true"><path d="M58 98C20 88 4 50 14 8c34 14 52 48 44 90Z"/><path d="M62 98c0-36 16-66 48-76 4 36-12 66-48 76Z"/></svg><div class="cl">${EPISODES.filter(e=>e.s===i).map(e=>`<button class="ch" style="--c:${s[2]}" data-ep="${e.n}" title="${esc(e.t)}" aria-label="Episode ${e.n}: ${esc(e.t)}">${e.n}</button>`).join('')}</div><div class="lb"><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('');
+
+const INS=[
+['80%','Roast colour first, everything else after',"In Morten Münchow's research the colour of the roasted bean decides 80% of the possible flavour change, and development time another 15%. In UC Davis's cold brew work, roast level also mattered more than brew temperature.",'two academic studies pointing the same way',[10,18,21]],
+['1 of 4','Blind tasting dissolves a lot of ritual','A rinsed filter paper was not detected beyond chance, slurping added 3% intensity, and coffee ground almost two months earlier differed only subtly. Run a triangle test before changing a process or buying gear.',"small tests by the host, and one study on slurping",[13,14,15]],
+['×2','Specialty pays under certain conditions','For Erick, on half a hectare, doubling his income is worth the work. For Andres, on 10 hectares, it is not. Vicente needs a price above the market and gets one below it through traditional buyers. Access to buyers matters as much as quality.','three cases and income estimates, not a sample',[20,22,23]],
+['100','The score measures preference','The 2004 form was built around the taste of particular judges, and the industry learned to like what it rewards. Meanwhile people describe the same coffee differently depending on experience, language and surroundings.','accounts from people involved in the form, and perception research',[8,28,29,30]],
+['2','Aroma starts as food for a seedling','Amino acids and sugars stored in the seed are the two starting materials the episode follows. The type of amino acid steers which aroma appears, so what is in the green bean limits what roasting can bring out.','established chemistry; the point about limits is our own inference',[9,19]],
+['×17.85','For water, use two numbers instead of one','TDS alone says little. Alkalinity decides how much acidity survives in the cup, and hardness drives limescale. Water that tastes good does not guarantee good coffee. The factor converts German degrees to ppm.','agreed chemistry; the benefit of magnesium is still being studied',[1,24,25,27]],
+['25–30','Trees and soil work on a scale of years','A new variety takes 25 to 30 years by traditional breeding and 10 to 15 as an F1 hybrid. Moving to organic costs several years of low yield. Research funding falls well short of what is needed.','breeding experts, and the story of one cooperative',[3,11,12]],
+['85 dB','The room is part of the recipe','At the noise level of a busy cafe most participants described coffee as more watery. Sound, cup shape and expectation all play a part, so anyone comparing samples needs to control the room as well.','experiments in multisensory perception',[6,7,8]],
+];
+$('ins').innerHTML=INS.map(([f,h,p,e,a])=>`<article><div class="fig">${f}</div><div><h3>${h}</h3><p>${p}</p><p class="ev">Based on: ${e}</p>${chips(a)}</div></article>`).join('');
+
+const TEN=[
+['Water temperature barely matters','Between 87 and 93°C a trained panel found no difference when strength and extraction were held equal.',2,'Water temperature matters a lot','Cold water gave less bitterness and more floral notes in a controlled study.',17,'It depends on the range','Within the hot range, grind size can compensate. Going from hot to cold is a different leap altogether.'],
+['High quality saves farms',"Specialty doubled Erick's income on half a hectare.",22,'Chasing quality sinks farms','Murray invested in a higher score just as his farm was failing.',30,'The buyer makes the difference','Quality helps when someone will pay for it. Without a sales channel it is mostly a cost.'],
+['Less fat should foam better','Several of the scientists interviewed said so.',5,'Fat makes latte art easier','Baristas say this, and Oatly sided with them when it chose 3%.',5,'An open question','One researcher admitted he still has no explanation after years of work. Each side may be measuring something different.'],
+];
+$('ten').innerHTML=TEN.map(t=>`<div class="pair"><div><strong>${t[0]}</strong>${t[1]} <a href="#ep-${t[2]}">Episode ${t[2]}</a></div><div><strong>${t[3]}</strong>${t[4]} <a href="#ep-${t[5]}">Episode ${t[5]}</a></div><div><strong>${t[6]}</strong>${t[7]}</div></div>`).join('');
+
+const GR=[['Guests',s=>s.k==='Guest'],['Studies and data',s=>/Paper|Data|Official|Article/.test(s.k)],['Books, tools, courses',s=>/Book|Tool|Course|Guide|Blog/.test(s.k)],['Research organisations',s=>s.k==='Organisation'],['More from the podcast',null]];
+const people=i=>{$('seg').innerHTML=GR.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="${i===j}">${g[0]}</button>`).join('');$('people').innerHTML=(GR[i][1]?SOURCES.filter(GR[i][1]):MORE).map(s=>`<div>${ext(s.u,s.t)}<small>${esc(s.d)}</small>${s.e?.length?'<div class="eps" style="border:0;padding:0">'+s.e.map(n=>`<a href="#ep-${n}" title="${esc(ep(n).t)}">Ep. ${n}</a>`).join('')+'</div>':''}</div>`).join('')};
+people(0);$('seg').onclick=e=>{const g=e.target.dataset.g;if(g){people(+g);$('seg').querySelector(`[data-g="${g}"]`).focus()}};
+
+const rows=()=>{const f=$('filter').value.trim().toLowerCase();const L=EPISODES.filter(e=>!f||[e.t,e.su,e.sp,ST[e.s][0],...e.pt,...SOURCES.filter(s=>s.k==='Guest'&&s.e.includes(e.n)).map(s=>s.t)].join(' ').toLowerCase().includes(f));
+$('list').innerHTML=L.map(e=>`<button class="row" data-ep="${e.n}"><span class="ch" style="--c:${ST[e.s][2]}">${e.n}</span><span><b>${esc(e.t)}</b><small>${esc(e.su)}</small></span><time class="status">${esc(e.dur)}</time></button>`).join('')||'<p>No episodes match. Try another word.</p>'};
+rows();$('filter').oninput=rows;
+
+const srcList=L=>`<ul class="links">${L.map(s=>`<li>${ext(s.u,s.t)} <small>${esc(s.k)}</small><br>${esc(s.d)}</li>`).join('')}</ul>`;
+const open=n=>{const e=ep(n);if(!e)return;const G=SOURCES.filter(s=>s.e.includes(n));
+$('dl').innerHTML=`<h2 id="dt">${esc(e.t)}</h2><p class="status">Episode ${e.n} · ${esc(e.date)} · ${esc(e.dur)}${e.sp?` · Partner: ${esc(e.sp)}`:' · No sponsor'}</p><p>${esc(e.su)}</p><ul>${e.pt.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${G.length?`<h4>Guests and sources</h4>${srcList(G)}`:''}<div class="act"><button class="go" id="dask">Ask about this episode</button>${ext(e.url,'Listen and read the transcript')}<button id="dx">Close</button></div>`;
+$('dask').onclick=()=>{$('dlg').close();$('q').value=`Episode ${e.n}: `;scrollTo(0,0);$('q').focus()};$('dx').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dlg').onclose=()=>{if($('dlg').open)return;try{history.replaceState(null,'','#main')}catch{}};
+const route=()=>{const m=location.hash.match(/^#ep-(\d+)$/);if(m)open(+m[1])};
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#ep-"]');const b=e.target.closest('[data-ep]');if(a){e.preventDefault();open(+a.getAttribute('href').slice(4))}else if(b)open(+b.dataset.ep)});
+
+/* questions: see engine.js */
+Engine.init({episodes:EPISODES,passages:[...QUOTES,...EPISODES.map(e=>[e.n,[e.su,...e.pt].join(' '),1])],answers:ANSWERS,sources:SOURCES,more:MORE});
+const cite=t=>esc(t).replace(/(?:\s?\[\d+\])+/g,m=>[...m.matchAll(/\d+/g)].map(x=>` <button class="cite" data-ep="${x[0]}">Episode ${x[0]}</button>`).join(''));
+const LEAD={answer:'',outside:'This goes beyond The Science of Coffee, so the answer uses outside sources, linked below.',quotes:'There is no written answer for this one. These are the closest passages from the episodes.',uncovered:"There is no written answer for this one. Here is where to look instead."};
+const render=(q,focus)=>{
+ const r=Engine.ask(q);if(r.kind==='empty')return false;
+ if(r.kind==='episode'){open(r.episode);return true}
+ const b=document.createElement('article');b.className='turn';b.dataset.kind=r.kind;const a=r.answer,same=a&&a.q.toLowerCase()===q.toLowerCase();
+ const enc=encodeURIComponent((/coffee|espresso|brew|roast/i.test(q)?'':'coffee ')+q);
+ const find=a&&r.kind==='answer'&&!r.missing.length?'':`<div class="src"><h4>Search the wider web</h4><div class="more"><a href="https://scholar.google.com/scholar?q=${enc}" target="_blank" rel="noopener">Google Scholar</a><a href="https://pubmed.ncbi.nlm.nih.gov/?term=${enc}" target="_blank" rel="noopener">PubMed</a><a href="https://www.google.com/search?q=${enc}" target="_blank" rel="noopener">Google</a></div></div>`;
+ b.innerHTML=`<div class="top"><h3>${esc(q)}</h3><button type="button" class="rm" aria-label="Remove this answer">Remove</button></div>${LEAD[r.kind]?`<p class="kind">${LEAD[r.kind]}</p>`:''}${a?(same?'':`<p class="kind">Closest written answer: ${esc(a.q)}${r.missing.length?` It does not cover “${esc(r.missing.join(', '))}”.`:''}</p>`)+`<p>${cite(a.a)}</p>`:''}`
+ +(r.said?.length?`<div class="src"><h4>Episodes that mention it</h4>${chips(r.said)}</div>`:'')
+ +(r.quotes.length?`<div class="src"><h4>${r.kind==='uncovered'?'Loosely related, from the episodes':a?.x?'Related, from the episodes':'From the episodes'}</h4>${r.quotes.map(x=>`<div class="q"><blockquote>${x.own?esc(x.text):`“${esc(x.text)}”`}</blockquote><small>${x.own?'Our summary of ':''}<a href="#ep-${x.n}">Episode ${x.n}: ${esc(ep(x.n).t)}</a></small></div>`).join('')}</div>`:'')
+ +(r.links.length?`<div class="src"><h4>${r.kind==='uncovered'?'Sources that may help':'Go further'}</h4>${srcList(r.links)}</div>`:'')+find
+ +(r.related.length?`<div class="src"><h4>Related questions</h4><div class="more">${r.related.map(t=>`<button type="button" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`:'')
+ ;
+ $('log').prepend(b);if(focus)b.scrollIntoView({block:'nearest'});return true};
+const go=q=>{if(!render(q,true)){$('q').focus();$('q').placeholder='Try a few more specific words'}$('q').value=''};
+$('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();q?go(q):$('q').focus()};
+$('sug').onclick=e=>{if(e.target.tagName==='BUTTON')go(e.target.textContent)};
+$('log').onclick=e=>{const t=e.target;if(t.dataset.q)go(t.dataset.q);if(t.classList.contains('rm'))t.closest('.turn').remove()};
+
+route();
+}
+</script></body></html>
